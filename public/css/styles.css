@@ -431,7 +431,7 @@ img {
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 28px;
 }
 
@@ -805,9 +805,6 @@ img {
 
   .site-header--home .nav-links .btn {
     margin-left: 0;
-  }
-   .playbook-grid {
-    grid-template-columns: 1fr;
   }
 }
 
