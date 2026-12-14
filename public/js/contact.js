@@ -1,5 +1,6 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
+let formLoadedAt = Date.now();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -10,6 +11,7 @@ form.addEventListener('submit', async (event) => {
   statusEl.className = 'form-status';
 
   const data = Object.fromEntries(new FormData(form));
+  data.formLoadedAt = formLoadedAt;
 
   try {
     const response = await fetch('/contact', {
@@ -24,6 +26,7 @@ form.addEventListener('submit', async (event) => {
     }
 
     form.reset();
+    formLoadedAt = Date.now();
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.classList.add('form-status--success');
   } catch (error) {
